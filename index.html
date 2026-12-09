@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiments — Dušan Gojković</title>
+  <link rel="stylesheet" href="style-experiments.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ============================================================
+       SIDEBAR — categories
+       ============================================================ -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <h1 class="site-title">Experiments</h1>
+      <p class="site-tagline">Learning JavaScript in public</p>
+    </div>
+
+    <nav class="nav" aria-label="Categories">
+      <a class="nav-link" href="#basics">
+        <span class="nav-label">Basics</span>
+        <span class="nav-count">03</span>
+      </a>
+      <a class="nav-link" href="#generative-art">
+        <span class="nav-label">Generative Art</span>
+        <span class="nav-count">03</span>
+      </a>
+      <a class="nav-link" href="#game-dev">
+        <span class="nav-label">Game Dev</span>
+        <span class="nav-count">08</span>
+      </a>
+    </nav>
+
+    <p class="sidebar-foot">
+      Every piece runs in the browser.<br>
+      No frameworks, no build step.
+    </p>
+  </aside>
+
+  <!-- ============================================================
+       MAIN — cards
+       ============================================================ -->
+  <main class="main">
+
+    <!-- ---------- Basics ---------- -->
+    <section class="group" id="basics">
+      <header class="group-head">
+        <h2 class="group-title">Basics</h2>
+        <p class="group-desc">Canvas fundamentals — drawing, motion, and input from scratch.</p>
+      </header>
+
+      <div class="cards">
+
+        <article class="card">
+          <a href="basics/canvas/canvas.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">01</span>
+                <span class="card-title">Canvas</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">First contact with the 2D context: shapes, paths, and the coordinate
+                  system.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+        <article class="card">
+          <a href="basics/bounscing-ball/bouncing-ball.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">02</span>
+                <span class="card-title">Bouncing Ball</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">A ball with velocity that flips direction when it hits an edge — the animation
+                  loop in miniature.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+        <article class="card">
+          <a href="basics/paintBrush/index.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">03</span>
+                <span class="card-title">Paint Brush</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">Draw with the mouse: pointer events tracked and painted onto the canvas.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ---------- Generative Art ---------- -->
+    <section class="group" id="generative-art">
+      <header class="group-head">
+        <h2 class="group-title">Generative Art</h2>
+        <p class="group-desc">Algorithmic and procedural pieces — no two runs are quite the same.</p>
+      </header>
+
+      <div class="cards">
+
+        <article class="card">
+          <a href="basics/particleEffect/index.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">04</span>
+                <span class="card-title">Particle Effect</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">Hundreds of particles, each its own object, moving and reacting to the
+                  cursor.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+        <article class="card">
+          <a href="basics/particleEffectOptimized/index.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">05</span>
+                <span class="card-title">Particles, Optimized</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">The same effect, rewritten for frame rate — fewer allocations, cheaper
+                  draws.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+        <article class="card card--featured">
+          <a href="generativeart/RandomGeneratedFractals/fraxtals.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">06</span>
+                <span class="card-title">Random Fractals</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">Procedurally generated fractal patterns with infinite variation.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ---------- Game Dev ---------- -->
+    <section class="group" id="game-dev">
+      <header class="group-head">
+        <h2 class="group-title">Game Dev</h2>
+        <p class="group-desc">Sprite animation, scrolling worlds, and two finished games.</p>
+      </header>
+
+      <div class="cards">
+
+        <article class="card">
+          <a href="javascriptGameDev/Enemy1Movement/index.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">07</span>
+                <span class="card-title">Enemy I</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">One hundred sprites drifting on random jitter, each flapping at its own
+                  frame rate.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+        <article class="card">
+          <a href="javascriptGameDev/Enemy2Movement/index.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">08</span>
+                <span class="card-title">Enemy II</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">Sprites gliding left along sine waves, wrapping around when they leave the
+                  canvas.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+        <article class="card">
+          <a href="javascriptGameDev/Enemy3Movement/index.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">09</span>
+                <span class="card-title">Enemy III</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">Sine on x, cosine on y with mismatched periods — sprites trace looping
+                  orbital paths.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+        <article class="card">
+          <a href="javascriptGameDev/Enemy4Movement/index.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">10</span>
+                <span class="card-title">Enemy IV</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">Sine-wave drift with a per-sprite curve amplitude and angle speed.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+        <article class="card">
+          <a href="javascriptGameDev/ParallaxBackground/index.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">11</span>
+                <span class="card-title">Parallax</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">Layered backgrounds scrolling at different speeds to fake depth.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+        <article class="card">
+          <a href="javascriptGameDev/ShadowDog/index.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">12</span>
+                <span class="card-title">Shadow Dog</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">A full sprite sheet with switchable animation states — run, jump, sit,
+                  dizzy.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+        <article class="card card--featured">
+          <a href="javascriptGameDev/Tetris/index.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">13</span>
+                <span class="card-title">Tetris</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">The classic, complete: rotation, collision, line clears, and scoring.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+        <article class="card">
+          <a href="javascriptGameDev/spaceInvaders/index.html">
+            <span class="card-inner">
+              <span class="face face-front">
+                <span class="number">14</span>
+                <span class="card-title">Space Invaders</span>
+              </span>
+              <span class="face face-back">
+                <span class="card-desc">Marching aliens, projectiles, and collision detection in a grid.</span>
+                <span class="card-open">Open</span>
+              </span>
+            </span>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+</body>
+
+</html>

@@ -1,0 +1,369 @@
+/* ============================================
+   Experiments — sidebar + card gallery
+   ============================================ */
+
+:root {
+  --bg: #0f0e0d;
+  --bg-card: #161412;
+  --surface: #1c1a18;
+  --sidebar-bg: #121110;
+  --text: #e8e4df;
+  --text-muted: #9a948b;
+  --accent: #c9a227;
+  --accent-dim: rgba(201, 162, 39, 0.15);
+  --radius: 6px;
+  --gap: 1rem;
+  --sidebar-w: 270px;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+}
+
+/* ============================================
+   Sidebar
+   ============================================ */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.25rem, 2vw, 1.75rem);
+  background: var(--sidebar-bg);
+  border-inline-end: 1px solid var(--accent-dim);
+}
+
+.site-title {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.site-tagline {
+  margin: 0.4rem 0 0;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.nav {
+  margin-block-start: clamp(2rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--accent-dim);
+  outline: none;
+}
+
+.nav-label {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nav-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  opacity: 0.75;
+}
+
+.sidebar-foot {
+  margin: auto 0 0;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--accent-dim);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Main
+   ============================================ */
+
+.main {
+  padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 1400px;
+}
+
+.group {
+  scroll-margin-top: 2rem;
+}
+
+.group + .group {
+  margin-block-start: clamp(3rem, 7vw, 5rem);
+}
+
+.group-head {
+  margin-block-end: clamp(1.25rem, 3vw, 2rem);
+  padding-block-end: 0.75rem;
+  border-block-end: 1px solid var(--accent-dim);
+}
+
+.group-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.group-desc {
+  margin: 0.35rem 0 0;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Cards — flip on hover
+   ============================================ */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--gap);
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.card a {
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  border-radius: var(--radius);
+  perspective: 800px;
+}
+
+.card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s ease;
+  transform-style: preserve-3d;
+}
+
+.card a:hover .card-inner,
+.card a:focus-visible .card-inner {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.1rem;
+  text-align: center;
+  border: 1px solid var(--accent-dim);
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.face-front {
+  background: var(--bg-card);
+}
+
+.face-back {
+  background: var(--surface);
+  transform: rotateY(180deg);
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: clamp(2.75rem, 6vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.card-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+.card-desc {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.card-open {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.card-open::after {
+  content: " \2192";
+}
+
+.card a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   Featured card — add .card--featured to <article class="card">
+   ============================================ */
+
+.card--featured .face {
+  border-color: var(--accent);
+}
+
+.card--featured .face-front {
+  background: linear-gradient(160deg, #1f1a11, var(--bg-card) 60%);
+  animation: featured-glow 2.8s ease-in-out infinite alternate;
+}
+
+.card--featured .face-back {
+  background: linear-gradient(160deg, #241e13, var(--surface) 60%);
+  box-shadow: 0 0 0 1px rgba(201, 162, 39, 0.35), 0 10px 34px rgba(201, 162, 39, 0.16);
+}
+
+/* Star in the top corner */
+.card--featured .face-front::after {
+  content: "\2605";
+  position: absolute;
+  top: 0.55rem;
+  right: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.card--featured .number {
+  color: var(--accent);
+}
+
+.card--featured .card-title,
+.card--featured .card-desc {
+  color: var(--text);
+}
+
+@keyframes featured-glow {
+  from {
+    box-shadow: 0 0 0 1px rgba(201, 162, 39, 0.18), 0 8px 26px rgba(201, 162, 39, 0.08);
+  }
+
+  to {
+    box-shadow: 0 0 0 1px rgba(201, 162, 39, 0.5), 0 12px 40px rgba(201, 162, 39, 0.24);
+  }
+}
+
+/* ============================================
+   Small screens — sidebar becomes a top bar
+   ============================================ */
+
+@media (max-width: 860px) {
+  body {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    border-inline-end: none;
+    border-block-end: 1px solid var(--accent-dim);
+  }
+
+  .nav {
+    margin-block-start: 1.5rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    border-color: var(--accent-dim);
+  }
+
+  .sidebar-foot {
+    display: none;
+  }
+
+  /* No hover on touch — tap-and-hold still flips via :active */
+  .card a:active .card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-inner {
+    transition: none;
+  }
+
+  .card--featured .face-front {
+    animation: none;
+    box-shadow: 0 0 0 1px rgba(201, 162, 39, 0.5), 0 12px 40px rgba(201, 162, 39, 0.24);
+  }
+}

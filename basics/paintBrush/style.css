@@ -1,0 +1,149 @@
+* {
+    margin: 0px;
+    padding: 0px;
+}
+
+body {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#canvas {
+    background-color: black;
+}
+
+#tools {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(22, 22, 24, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    & #clearBtn {
+        padding: 9px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 9px;
+        background-color: rgba(255, 255, 255, 0.07);
+        color: #efeeec;
+        font: inherit;
+        font-size: 0.82rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    & #clearBtn:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    & #clearBtn:active {
+        transform: translateY(1px);
+    }
+}
+
+/* ============================================
+   Color swatch — the input IS the square,
+   its background is already the brush colour
+   ============================================ */
+
+#colorBtn {
+    inline-size: 38px;
+    block-size: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 9px;
+    background: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: transform 0.15s ease;
+}
+
+#colorBtn:hover {
+    transform: scale(1.06);
+}
+
+/* Chrome / Edge / Safari — strip the wrapper padding, then skin the swatch */
+#colorBtn::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+#colorBtn::-webkit-color-swatch {
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 9px;
+}
+
+/* Firefox needs its own rule — a mixed selector list would invalidate both */
+#colorBtn::-moz-color-swatch {
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 9px;
+}
+
+#colorBtn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* ============================================
+   Size slider
+   ============================================ */
+
+#sizeBtn {
+    inline-size: 150px;
+    block-size: 4px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.22);
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#sizeBtn::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: 18px;
+    block-size: 18px;
+    border: 2px solid rgba(0, 0, 0, 0.45);
+    border-radius: 50%;
+    background-color: #f4f2ef;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    cursor: grab;
+}
+
+#sizeBtn::-moz-range-track {
+    block-size: 4px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+#sizeBtn::-moz-range-thumb {
+    inline-size: 18px;
+    block-size: 18px;
+    border: 2px solid rgba(0, 0, 0, 0.45);
+    border-radius: 50%;
+    background-color: #f4f2ef;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    cursor: grab;
+}
+
+#sizeBtn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 6px;
+}

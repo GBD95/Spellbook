@@ -1,0 +1,51 @@
+{
+  "images": {
+    "path": "assets/images",
+    "files": [
+      {
+        "type": "image",
+        "key": "ship",
+        "url": "mainShip/ship.png"
+      },
+      {
+        "type": "image",
+        "key": "ship_engine",
+        "url": "mainShip/ship_engine.png"
+      },
+      {
+        "type": "spritesheet",
+        "key": "ship_engine_thruster",
+        "url": "mainShip/ship_engine_thruster.png",
+        "frameConfig": {
+          "frameWidth": 48,
+          "frameHeight": 48
+        }
+      },
+      {
+        "type": "image",
+        "key": "enemy_small",
+        "url": "enemy/enemy_small.png"
+      },
+      {
+        "type": "spritesheet",
+        "key": "enemy_small_engine",
+        "url": "enemy/enemy_small_engine.png",
+        "frameConfig": {
+          "frameWidth": 48,
+          "frameHeight": 48
+        }
+      },
+      {
+        "type": "spritesheet",
+        "key": "bullet",
+        "url": "mainShip/bullet.png",
+        "frameConfig": {
+          "frameWidth": 32,
+          "frameHeight": 32
+        }
+      }
+
+    ]
+
+  }
+}
