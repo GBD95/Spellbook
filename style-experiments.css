@@ -341,6 +341,50 @@ body {
 }
 
 /* ============================================
+   Controls on the back of a card — <span class="card-controls">
+   after .card-desc, one <span class="control"> per action, keys in <kbd>
+   ============================================ */
+
+.card-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 0.7rem;
+  width: 100%;
+  padding-block-start: 0.55rem;
+  border-block-start: 1px dashed var(--accent-dim);
+}
+
+.control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.control:has(kbd) {
+  white-space: nowrap;
+}
+
+.control kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0.05em 0.3em;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--accent);
+  background: var(--bg-card);
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-block-end-width: 2px;
+  border-radius: 3px;
+}
+
+/* ============================================
    Small screens — sidebar becomes a top bar
    ============================================ */
 
