@@ -9,7 +9,7 @@ Experiments I build to try out and learn things I find interesting, across HTML,
 | `basics/` | Canvas fundamentals: drawing, the animation loop, mouse input, particles |
 | `generativeart/` | Procedural pieces, such as randomly generated fractals |
 | `javascriptGameDev/` | Sprite animation, enemy movement patterns, parallax, Tetris, Space Invaders |
-| `Phaser.js/` | A Phaser playground and games built with Phaser |
+| `Phaser.js/` | Learning Phaser: a practice playground and a space shooter in progress |
 | `template/` | Starter templates for new experiments |
 
 The `phaser-3-…` and `phaser-4-…` folders are course starter projects.
@@ -22,4 +22,4 @@ The Phaser projects use ES modules, so they will not load if you open the file d
 
 ## Built with
 
-HTML, CSS, plain JavaScript (Canvas API) and Phaser.
+HTML, CSS and plain JavaScript (Canvas API).

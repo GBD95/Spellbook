@@ -318,6 +318,29 @@ body {
 }
 
 /* ============================================
+   Work-in-progress card — add .card--wip to <article class="card">
+   and a <span class="card-badge"> inside .face-front
+   ============================================ */
+
+.card--wip .face {
+  border-style: dashed;
+  border-color: rgba(154, 148, 139, 0.35);
+}
+
+.card-badge {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ============================================
    Small screens — sidebar becomes a top bar
    ============================================ */
 
