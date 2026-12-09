@@ -9,7 +9,7 @@ const CANVAS_HEIGHT = canvas.height = 1000;
 const numberOfEnemies = 100;
 const enemies = [];
 
-gameFrame = 0;
+let gameFrame = 0;
 
 class Enemy {
   constructor() {

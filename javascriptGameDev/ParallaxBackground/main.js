@@ -57,7 +57,6 @@ const animate = () => {
     object.update();
     object.draw();
   });
-  gameFrame--;
   requestAnimationFrame(animate);
 }
 animate();

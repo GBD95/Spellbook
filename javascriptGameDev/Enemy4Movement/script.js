@@ -9,16 +9,16 @@ const CANVAS_HEIGHT = canvas.height = 1000;
 const numberOfEnemies = 20;
 const enemies = [];
 
-gameFrame = 0;
+let gameFrame = 0;
 
 class Enemy {
   constructor() {
     this.image = new Image();
-    this.image.src = "enemy2.png";
+    this.image.src = "enemy4.png";
 
     this.speed = Math.random() * 4 - 1;
-    this.spriteWidth = 266;
-    this.spriteHeight = 188;
+    this.spriteWidth = 213;
+    this.spriteHeight = 212;
     this.width = this.spriteWidth / 2;
     this.height = this.spriteHeight / 2;
     this.x = Math.random() * (CANVAS_WIDTH - this.width);
@@ -36,7 +36,7 @@ class Enemy {
     this.angle += this.angleSpeed;
     if (this.x + this.width < 0) this.x = CANVAS_WIDTH;
     if (gameFrame % this.flapSpeed === 0) {
-      this.frame > 4 ? this.frame = 0 : this.frame++;
+      this.frame > 7 ? this.frame = 0 : this.frame++;
     }
   }
   draw() {

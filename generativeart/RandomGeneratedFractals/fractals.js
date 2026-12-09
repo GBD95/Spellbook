@@ -10,7 +10,7 @@ ctx.strokeStyle = "rgb(255, 255, 255)";
 ctx.lineWidth = 1;
 
 
-generateButton.addEventListener('click', () => {
+const generate = () => {
   let sides = Math.floor(Math.random() * 10) + 3;
   let level = Math.floor(Math.random() * 10) + 1;
   let rotation = Math.random() * 2 * Math.PI;
@@ -18,7 +18,9 @@ generateButton.addEventListener('click', () => {
 
   ctx.clearRect(0, 0, SIZE, SIZE)
   drawFractal(sides, level, rotation);
-});
+}
+
+generateButton.addEventListener('click', generate);
 
 let drawFractal = (sides, level, rotation) => {
   ctx.save()
@@ -56,4 +58,6 @@ let drawBranch = (level, rotation) => {
 
   ctx.restore()
 }
+
+generate();
 

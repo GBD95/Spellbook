@@ -13,8 +13,8 @@ body {
 }
 
 #canvas1 {
-  width: 800px;
-  height: 800px;
+  width: min(800px, 90vw, calc(100vh - 120px));
+  aspect-ratio: 1;
   border-radius: 10px;
 }
 

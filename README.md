@@ -8,7 +8,7 @@ Experiments I build to try out and learn things I find interesting, across HTML,
 |---|---|
 | `basics/` | Canvas fundamentals: drawing, the animation loop, mouse input, particles |
 | `generativeart/` | Procedural pieces, such as randomly generated fractals |
-| `javascriptGameDev/` | Sprite animation, enemy movement patterns, parallax, Tetris, Space Invaders |
+| `javascriptGameDev/` | Sprite animation, enemy movement patterns, parallax, Tetris |
 | `Phaser.js/` | Learning Phaser: a practice playground and a space shooter in progress |
 | `template/` | Starter templates for new experiments |
 
